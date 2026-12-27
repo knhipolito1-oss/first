@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iskolar Track | UPLB Academic Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">U</div>
+            <div>
+                <h2>webapp ni aya</h2>
+                <small>UPLB Academic Planner</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU</div>
+
+        <nav>
+            <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+            <button class="nav-link" data-page="tasks">☷ My Tasks</button>
+            <button class="nav-link" data-page="subjects">▤ Subjects</button>
+            <button class="nav-link" data-page="calendar">▦ Calendar</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="quote">
+                <p>"Serve the People."</p>
+                <small>Iskolar ng Bayan</small>
+            </div>
+            <p class="copyright">UPLB Inspired Academic Tracker</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p id="current-date">Your academic overview</p>
+            </div>
+            <div class="profile">
+                <div class="profile-avatar">I</div>
+                <div>
+                    <strong>Iskolar</strong>
+                    <small>Student</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">YOUR ACADEMIC SPACE</span>
+                    <h2>Good day, Iskolar!</h2>
+                    <p>Small progress is still progress. Keep going!</p>
+                </div>
+                <div class="banner-symbol">✦</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Tasks</span>
+                    <h2 id="total-tasks">0</h2>
+                    <small>All academic tasks</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Completed</span>
+                    <h2 id="completed-tasks">0</h2>
+                    <small>Tasks accomplished</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending</span>
+                    <h2 id="pending-tasks">0</h2>
+                    <small>Tasks to complete</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Subjects</span>
+                    <h2 id="total-subjects">0</h2>
+                    <small>Enrolled subjects</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel progress-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Academic Progress</h3>
+                            <p>Keep track of your productivity</p>
+                        </div>
+                    </div>
+
+                    <div class="progress-content">
+                        <div class="progress-circle" id="progress-circle">
+                            <div>
+                                <strong id="progress-percent">0%</strong>
+                                <small>Completed</small>
+                            </div>
+                        </div>
+                        <div class="progress-info">
+                            <p><span class="dot green"></span> Completed</p>
+                            <p><span class="dot gold"></span> Pending</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Upcoming Deadlines</h3>
+                            <p>Don't miss your submissions</p>
+                        </div>
+                        <button class="text-button" onclick="showPage('tasks')">View all</button>
+                    </div>
+                    <div id="upcoming-list" class="upcoming-list"></div>
+                </div>
+            </div>
+
+            <div class="panel recent-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Tasks</h3>
+                        <p>Your latest academic activities</p>
+                    </div>
+                    <button class="primary-btn" onclick="openTaskModal()">+ Add Task</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Subject</th>
+                                <th>Due Date</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASKS -->
+        <section id="tasks" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p>Manage assignments, projects, and examinations.</p>
+                </div>
+                <button class="primary-btn" onclick="openTaskModal()">+ Add New Task</button>
+            </div>
+
+            <div class="filter-bar">
+                <input type="text" id="search-task" placeholder="Search tasks...">
+                <select id="filter-status">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <select id="filter-priority">
+                    <option value="all">All Priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <div class="panel">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Subject</th>
+                                <th>Due Date</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="task-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBJECTS -->
+        <section id="subjects" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>My Subjects</h2>
+                    <p>Organize your enrolled courses.</p>
+                </div>
+                <button class="primary-btn" onclick="openSubjectModal()">+ Add Subject</button>
+            </div>
+            <div class="subjects-grid" id="subjects-grid"></div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section id="calendar" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2>Academic Calendar</h2>
+                    <p>View your deadlines and academic schedule.</p>
+                </div>
+            </div>
+
+            <div class="panel calendar-panel">
+                <div class="calendar-header">
+                    <button id="prev-month">←</button>
+                    <h3 id="calendar-month"></h3>
+                    <button id="next-month">→</button>
+                </div>
+                <div class="calendar-grid" id="calendar-grid"></div>
+                <div class="calendar-legend">
+                    <span><i class="dot maroon"></i> Deadline</span>
+                    <span><i class="dot green"></i> Completed</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal-overlay" id="task-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Add New Task</h2>
+            <button onclick="closeModal('task-modal')">×</button>
+        </div>
+
+        <form id="task-form">
+            <label>Task Name</label>
+            <input type="text" id="task-name" placeholder="e.g. Biology Research Paper" required>
+
+            <label>Subject</label>
+            <select id="task-subject" required></select>
+
+            <label>Task Type</label>
+            <select id="task-type">
+                <option>Assignment</option>
+                <option>Project</option>
+                <option>Examination</option>
+                <option>Reading</option>
+                <option>Other</option>
+            </select>
+
+            <label>Due Date</label>
+            <input type="date" id="task-date" required>
+
+            <label>Priority</label>
+            <select id="task-priority">
+                <option>High</option>
+                <option selected>Medium</option>
+                <option>Low</option>
+            </select>
+
+            <button class="primary-btn full-btn" type="submit">Save Task</button>
+        </form>
+    </div>
+</div>
+
+<!-- SUBJECT MODAL -->
+<div class="modal-overlay" id="subject-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Add Subject</h2>
+            <button onclick="closeModal('subject-modal')">×</button>
+        </div>
+
+        <form id="subject-form">
+            <label>Subject Code</label>
+            <input id="subject-code" placeholder="e.g. BIO 30" required>
+
+            <label>Subject Name</label>
+            <input id="subject-name" placeholder="e.g. General Biology" required>
+
+            <label>Instructor</label>
+            <input id="subject-instructor" placeholder="Instructor's name">
+
+            <button class="primary-btn full-btn" type="submit">Save Subject</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
